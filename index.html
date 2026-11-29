@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiz · Taekwon-Do Theory</title>
-<link rel="stylesheet" href="styles.css?v=20261110">
+<link rel="stylesheet" href="styles.css?v=20261130a">
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="index.html">TKD THEORY</a>
+<a class="brand" href="index.html">ITF TKD THEORY APP</a>
 <nav class="site-nav" aria-label="Main navigation">
 <a href="index.html" aria-current="page">Quiz</a>
 <a href="progress.html">Progress</a>
 <a href="question-bank.html">Question Bank</a>
+<a href="updates.html">Updates</a>
 </nav>
 </div></header>
 <main>
@@ -24,10 +25,17 @@
 </div>
 <fieldset class="course-picker">
 <legend class="visually-hidden">Choose what you're studying</legend>
-<div class="carousel-heading"><span class="carousel-title">Choose a study path</span><div class="carousel-controls" aria-label="Study path carousel controls"><button type="button" class="carousel-arrow" id="coursePrevious" aria-label="Previous study path" disabled>←</button><button type="button" class="carousel-arrow" id="courseNext" aria-label="Next study path">→</button></div></div>
+<div class="carousel-heading"><span class="carousel-title">Choose a study path</span></div>
+<div class="course-track-wrap">
 <div class="course-options" id="courseOptions" role="group" aria-label="Available study courses" tabindex="0">
 <label class="course-option course-technique"><input type="radio" name="course" value="Coloured Belt Techniques Syllabus"><span class="course-art"><span class="course-art-title">Syllabus</span></span><span class="course-copy"><small class="course-kicker">TECHNIQUE &amp; THEORY</small><strong>Coloured Belt Techniques</strong><small>Explore your syllabus by belt rank and topic.</small></span><span class="course-mark" aria-hidden="true"></span></label>
 <label class="course-option course-governance"><input type="radio" name="course" value="ITKD Governance"><span class="course-art"><span class="course-art-title">ITKD</span></span><span class="course-copy"><small class="course-kicker">PEOPLE &amp; ORGANISATION</small><strong>ITKD Governance</strong><small>Meet the people and structure behind ITKD.</small></span><span class="course-mark" aria-hidden="true"></span></label>
+<label class="course-option course-history"><input type="radio" name="course" value="History of Taekwon-Do in New Zealand"><span class="course-art"><span class="course-art-title">NZ History</span></span><span class="course-copy"><small class="course-kicker">FROM 1969 TO TODAY</small><strong>NZ Taekwon-Do History</strong><small>Explore the people and milestones behind ITKD.</small></span><span class="course-mark" aria-hidden="true"></span></label>
+</div>
+<div class="carousel-controls carousel-overlay-controls" aria-label="Study path carousel controls">
+<button type="button" class="carousel-arrow carousel-floating-previous" id="coursePrevious" aria-label="Previous study path" disabled>←</button>
+<button type="button" class="carousel-arrow carousel-floating-next" id="courseNext" aria-label="Next study path">→</button>
+</div>
 </div>
 <p class="carousel-hint">Swipe or scroll to explore <span aria-hidden="true">·</span> Select a path to customise your quiz</p>
 </fieldset>
@@ -69,7 +77,7 @@
 <div class="field"><label for="credentialInput">Password</label><input id="credentialInput" type="password" placeholder="Password" autocomplete="current-password" required></div>
 </div>
 <div class="actions"><button type="button" class="secondary" id="signIn">Sign in</button><button type="button" id="signUp">Create account</button></div>
-<p class="footer">Your progress stays on this device unless you sign in. Email confirmation may be required to finish creating an account.</p>
+<p class="footer">Your progress stays on this device unless you sign in. Email confirmation may be required to finish creating an account. Use a unique password you don't use for other accounts.</p>
 </div>
 <div id="signedIn" hidden>
 <p>Signed in as <strong id="accountEmail"></strong></p>
@@ -112,10 +120,10 @@
 </section>
 </section>
 </main>
-<script src="data.js?v=20261101"></script>
+<script src="data.js?v=20261129"></script>
 <script src="shared.js?v=20261101"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js?v=20261110"></script>
-<script src="quiz.js?v=20261108"></script>
+<script src="quiz.js?v=20261129"></script>
 </body>
 </html>
