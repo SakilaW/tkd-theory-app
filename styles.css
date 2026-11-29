@@ -319,6 +319,11 @@ input::placeholder{color:#71819b}
 .carousel-arrow{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #ffffff18;border-radius:50%;background:#172337;color:#d7e4f8;box-shadow:none}
 .carousel-arrow:hover:not(:disabled){border-color:#59d6c655;background:#1c3045;box-shadow:none}
 .carousel-arrow:disabled{opacity:.35}
+.course-track-wrap{position:relative}
+.carousel-overlay-controls{position:absolute;z-index:2;inset:0;align-items:center;justify-content:space-between;padding:0 14px;pointer-events:none}
+.carousel-floating-previous,.carousel-floating-next{width:46px;height:46px;border-color:#59d6d077;background:#152b3c;color:#8ef0e1;font-size:1.35rem;box-shadow:0 6px 18px #02061166;pointer-events:auto}
+.carousel-floating-previous:hover:not(:disabled),.carousel-floating-next:hover:not(:disabled){border-color:#8ef0e1;background:#1d3b4e;box-shadow:0 8px 22px #02061188}
+.carousel-floating-next[hidden]{display:none}
 .course-options{gap:16px;overflow-x:auto;padding:5px 3px 18px;scroll-padding-inline:3px;scroll-snap-type:x mandatory;scrollbar-color:#405572 #101827;scrollbar-width:thin}
 .course-options::-webkit-scrollbar{height:6px}
 .course-options::-webkit-scrollbar-track{border-radius:99px;background:#111a29}
@@ -522,4 +527,7 @@ body.quiz-active #answeredCount{color:#62738a}
 .course-governance .course-art{background:radial-gradient(ellipse at 76% 18%,#b1d5ff66,transparent 36%),linear-gradient(118deg,#202f59,#386eaa 56%,#538bb4)!important}
 .course-governance .course-art:before{background:linear-gradient(135deg,#17264733,transparent 62%),radial-gradient(ellipse at 50% 100%,#e0eeff22,transparent 58%)}
 .course-governance .course-art-title{background:linear-gradient(100deg,#fff 8%,#d1e4ff 52%,#bddbff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.course-history .course-art{background:radial-gradient(ellipse at 76% 18%,#f6d58f66,transparent 36%),linear-gradient(118deg,#233d48,#5d6a50 56%,#9a6d43)!important}
+.course-history .course-art:before{background:linear-gradient(135deg,#182c3133,transparent 62%),radial-gradient(ellipse at 50% 100%,#fff1bd22,transparent 58%)}
+.course-history .course-art-title{background:linear-gradient(100deg,#fff 8%,#f6dda2 52%,#d3e9c8 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .course-art img,.art-caption,.art-number{display:none}

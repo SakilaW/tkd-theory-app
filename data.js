@@ -18,6 +18,8 @@ const NO_RANK_LABEL = "No belt rank";
 const rankOptions = [...ranks,NO_RANK_LABEL];
 const COLOURED_BELT_COURSE = "Coloured Belt Techniques Syllabus";
 const ITKD_GOVERNANCE_COURSE = "ITKD Governance";
+const ITKD_HISTORY_COURSE = "History of Taekwon-Do in New Zealand";
+const ITKD_HISTORY_TOPIC = "Taekwon-Do in New Zealand";
 const PERSONNEL_FACTS = [
  {cat:"ITKD Personnel",rank:null,q:"Who is the ITKD President?",a:"Master Gray Patterson",wrong:["Master Kane Raukura","Grand Master Paul McPhail","Master Kevin Joe"]},
  {cat:"ITKD Personnel",rank:null,q:"Who are the elected ITKD Board members?",a:"Master Kane Raukura; Mr Nick Lourantos; Master Kevin Joe; Mr Bjarne Morris",wrong:["Mrs Fiona Parrant; Ms Karen Long; Mr Mitchell Alexander","Grand Master Evan Davidson; Grand Master Paul McPhail; Mr Brendan Doogan","Mr Matt and Mrs Lisa Davey; Mrs Natasha Iotua; Mrs Karen Atrill"]},
@@ -49,6 +51,62 @@ const PERSONNEL_FACTS = [
  {cat:"ITKD Personnel",rank:null,q:"Who is the Auckland North and Counties Manukau Instructor Development Officer?",a:"Master Mahesh Bhana",wrong:["Grand Master James Rimmer","Master Gray Patterson","Master Kane Raukura"]},
  {cat:"ITKD Personnel",rank:null,q:"Who is the Wellington and South Island Instructor Development Officer?",a:"Master Gray Patterson",wrong:["Master Mahesh Bhana","Grand Master James Rimmer","Master Kevin Joe"]}
 ];
+
+const HISTORY_FACTS = [
+ {cat:"Early History",rank:null,q:"Which two martial arts were among the earliest organised in New Zealand before Taekwon-Do became established?",a:"Judo and karate",wrong:["Judo and wrestling","Karate and boxing","Tang Soo Do and wrestling"],why:"Judo formed a national organisation in 1957, while karate was started in the early 1960s."},
+ {cat:"Early History",rank:null,q:"In what year did the first groups of Taekwon-Do exponents get together in New Zealand?",a:"1969",wrong:["1965","1970","1974"],why:"The first groups formed in 1969 in Palmerston North and Auckland."},
+ {cat:"Early History",rank:null,q:"Who established the Palmerston North Taekwon-Do club?",a:"Norman Ng",wrong:["John Jarrett","Willie Lim","Young Ku Yun"],why:"Norman Ng opened the Palmerston North club to the public in August 1970."},
+ {cat:"Early History",rank:null,q:"When was the Palmerston North Taekwon-Do club opened to the public?",a:"August 1970",wrong:["April 1970","January 1971","December 1969"],why:"The club opened to the public in August 1970."},
+ {cat:"Early History",rank:null,q:"Which Australian pioneer founded one of the first Auckland Taekwon-Do groups?",a:"John Jarrett",wrong:["Young Ku Yun","Bernie Korent","Lawrence Mantjika"],why:"John Jarrett had trained in Malaysia and Vietnam and established an Auckland group in 1969."},
+ {cat:"Early History",rank:null,q:"Who opened the Waikato University Taekwon-Do club in April 1971?",a:"Willie Lim",wrong:["Norman Ng","Charles Wee","Al Powers"],why:"Willie Lim moved to Hamilton and opened the club at Waikato University in April 1971."},
+ {cat:"Early History",rank:null,q:"Which Korean art had been established in a Petone garage in 1965?",a:"Tang Soo Do",wrong:["Taekwon-Do","Judo","WTF Taekwondo"],why:"Tang Soo Do began in a Petone garage in 1965 before the wider establishment of ITF Taekwon-Do."},
+ {cat:"Early History",rank:null,q:"Who helped connect many early New Zealand Taekwon-Do instructors?",a:"Lee Sung Yoon",wrong:["Lee Jung Nam","Young Ku Yun","Evan Davidson"],why:"Lee Sung Yoon, a 3rd dan, assisted instructors and helped bring people into contact."},
+ {cat:"Early History",rank:null,q:"In which year did the WTF rival organisation begin setting up in New Zealand?",a:"1975",wrong:["1973","1976","1978"],why:"The World Taekwondo Federation arrived in New Zealand in 1975."},
+ {cat:"Early History",rank:null,q:"By early 1976, which organisation had most ITF clubs in New Zealand unified under?",a:"Australian Taekwon-Do Academy",wrong:["World Taekwondo Federation","ITFNZ","New Zealand Taekwon-Do Foundation"],why:"By early 1976, most ITF clubs were unified under the Australian Taekwon-Do Academy."},
+ {cat:"Early History",rank:null,q:"On what date did General Choi Hong Hi visit New Zealand?",a:"26 May 1976",wrong:["28 March 1981","17 August 1978","22 January 1978"],why:"General Choi visited New Zealand on 26 May 1976."},
+ {cat:"Early History",rank:null,q:"Where was the first South Pacific Taekwon-Do Championships held?",a:"Wellington",wrong:["Palmerston North","Auckland","Sydney"],why:"The first South Pacific Taekwon-Do Championships were held in Wellington in January 1978."},
+ {cat:"Early History",rank:null,q:"Which country visited New Zealand in the first South Pacific championships?",a:"Australia and Fiji",wrong:["Australia and Indonesia","Fiji and Japan","Japan and the United States"],why:"Teams came from New Zealand, Australia and Fiji."},
+ {cat:"Early History",rank:null,q:"Where was ITFNZ’s first official National Tournament held?",a:"Palmerston North",wrong:["Wellington","Auckland","Christchurch"],why:"The first official ITFNZ national tournament was held in Palmerston North on 10 October 1981."},
+ {cat:"Early History",rank:null,q:"What date was the International Taekwon-Do Foundation (NZ) formed?",a:"28 March 1981",wrong:["10 October 1981","26 May 1976","16 June 1979"],why:"Members met at the Burma Lodge in Wellington on 28 March 1981."},
+ {cat:"Early History",rank:null,q:"Who proposed changing the suggested national body name from 'Federation' to 'Foundation'?",a:"Evan Davidson",wrong:["Norman Ng","Paul McPhail","Wayne Joseph"],why:"Evan Davidson proposed Foundation so the initials ITF could be retained."},
+ {cat:"Early History",rank:null,q:"Who was the first president of the International Taekwon-Do Foundation (NZ)?",a:"Bill McPhail",wrong:["Evan Davidson","Norman Ng","Peter Graham"],why:"Bill McPhail was listed as the first president."},
+ {cat:"Early History",rank:null,q:"Which annual national tournament began in 1981?",a:"The ITFNZ National Tournament",wrong:["The Oceania Championships","The Sharp International","The Junior World Championships"],why:"ITFNZ held its first official National Tournament in Palmerston North in 1981."},
+ {cat:"Early History",rank:null,q:"Where was the 1985 Sharp International tournament held?",a:"Wellington",wrong:["Auckland","Palmerston North","Sydney"],why:"The Sharp International was held in Wellington in 1985."},
+ {cat:"Early History",rank:null,q:"How many countries attended the 1985 Sharp International?",a:"Seven",wrong:["Five","Six","Nine"],why:"Seven countries attended, including Japan and the United States."},
+ {cat:"Early History",rank:null,q:"When was theory testing introduced into the ITFNZ syllabus?",a:"1986",wrong:["1981","1985","1990"],why:"Ideas from Camp Taekwon-Do in Colorado, including theory testing, were introduced in 1986."},
+ {cat:"Early History",rank:null,q:"What major organisational change occurred in 1989?",a:"ITFNZ became independent of Young Ku Yun",wrong:["ITFNZ joined the WTF","ITFNZ became a World Championship host","ITFNZ merged with NZTA"],why:"In 1989 ITFNZ became independent, creating a major turning point."},
+ {cat:"Early History",rank:null,q:"Which four executive members were expelled by Young Ku Yun in 1989?",a:"Peter Graham, Steve Mulholland, Paul McPhail and Viv Holmes",wrong:["Evan Davidson, Norman Ng, Bill McPhail and Wayne Joseph","Harry Hemana, Rocky Rounthwaite, Sonny Ooi and Mark Cotton","Mahesh Bhana, Vince Pygott, Kevin Joe and James Rimmer"],why:"Young Ku Yun expelled those four executive committee members."},
+ {cat:"Early History",rank:null,q:"In 1994, who became the first New Zealander to win a medal at an ITF World Championships?",a:"Mark Rounthwaite",wrong:["Carl van Roon","Gray Patterson","Paul McPhail"],why:"Mark Rounthwaite won bronze in patterns at the 1994 ITF World Championships."},
+ {cat:"The New Millennium",rank:null,q:"Where was the 2000 ITF World Camp held?",a:"New Zealand",wrong:["Australia","North Korea","Italy"],why:"New Zealand hosted a World Camp in 2000."},
+ {cat:"The New Millennium",rank:null,q:"Which organisation merged with ITFNZ in February 2001?",a:"New Zealand Taekwon-Do Academy",wrong:["Pacific Sun","Rhee Taekwon-Do","World Taekwondo Federation"],why:"The New Zealand Taekwon-Do Academy, headed by Harry Hemana, merged with ITFNZ."},
+ {cat:"The New Millennium",rank:null,q:"Where was the first New Zealand Instructors' Conference held?",a:"Tui Ridge in Rotorua",wrong:["Massey University","Palmerston North Opera House","Lake Taupo"],why:"The first conference was held at Tui Ridge in Rotorua in September 2001."},
+ {cat:"The New Millennium",rank:null,q:"How many candidates graded to 4th dan at the 2001 Instructors' Conference?",a:"Seven",wrong:["Four","Five","Ten"],why:"Seven candidates graded to 4th dan at the conference."},
+ {cat:"The New Millennium",rank:null,q:"Which motivational seminar series began in February 2002?",a:"Stripes on Tour",wrong:["Stripes 1 to 1","Masters Summit","Star Series"],why:"Stripes on Tour became an annual seminar series conducted by newly promoted 4th dans."},
+ {cat:"The New Millennium",rank:null,q:"Which Taekwon-Do event first hosted Mark Trotter as Grand Champion?",a:"The first Oceania Championships",wrong:["The Junior World Championships","The Sharp International","The 2001 Instructors' Conference"],why:"Mark Trotter returned as Grand Champion at the first Oceania Championships in Canberra."},
+ {cat:"The New Millennium",rank:null,q:"On what date did General Choi Hong Hi pass away?",a:"15 June 2002",wrong:["26 May 1976","28 March 1981","10 October 1981"],why:"General Choi passed away on 15 June 2002."},
+ {cat:"The New Millennium",rank:null,q:"What did ITFNZ obtain with the help of SPARC in 2003?",a:"Government recognition",wrong:["Olympic recognition","ITF presidency","A professional Taekwon-Do television licence"],why:"ITFNZ obtained government recognition through SPARC in 2003."},
+ {cat:"The New Millennium",rank:null,q:"Who won Male Grand Champion at the 2003 Senior World Championships?",a:"Gray Patterson",wrong:["Carl van Roon","Mark Trotter","Paul McPhail"],why:"Gray Patterson won Male Grand Champion in Poland."},
+ {cat:"The New Millennium",rank:null,q:"Who became ITFNZ’s first Masters in 2004?",a:"Evan Davidson and Paul McPhail",wrong:["Mahesh Bhana and James Rimmer","Peter Graham and Norman Ng","Gray Patterson and Andrew Salton"],why:"Both were promoted to Master at the 2004 International Instructors' Course."},
+ {cat:"International Success",rank:null,q:"What percentage of available medals did New Zealand win at the 2006 Oceania Championships?",a:"69%",wrong:["50%","75%","86%"],why:"New Zealand returned with 69% of the available medals."},
+ {cat:"International Success",rank:null,q:"Where did New Zealand place at the 2007 Senior and Junior World Championships?",a:"3rd in both championships",wrong:["1st in seniors and 2nd in juniors","2nd in both championships","4th in both championships"],why:"New Zealand placed 3rd in both the Senior and Junior championships."},
+ {cat:"International Success",rank:null,q:"When did ITF delegates vote to accept New Zealand’s bid to host the 2011 World Championships?",a:"1 June 2007",wrong:["15 June 2002","9 March 2008","March 2010"],why:"The vote took place at the ITF Congress in Quebec on 1 June 2007."},
+ {cat:"Organisation & Governance",rank:null,q:"What replaced the ITFNZ Executive in March 2008?",a:"A Council, Board of Directors and CEO structure",wrong:["A one-person presidency","A direct ITF administration","A regional committee only"],why:"ITFNZ adopted a new professional structure with a board and CEO."},
+ {cat:"Organisation & Governance",rank:null,q:"Who was in the inaugural ITFNZ Board of Directors?",a:"Dennis Burns, Terry Harkin, Krishna Reddy, Mahesh Bhana, Peter Graham and Vince Pygott",wrong:["Norman Ng, Evan Davidson, Paul McPhail, Harry Hemana, Bill McPhail and Wayne Joseph","Mike Thompson, Shaun Tolley, Gray Patterson, Kane Raukura, Kevin Joe and James Rimmer","Mark Banicevich, Carl Matthews, Brendan Doogan, Steve Pellow and Mark Trotter"],why:"These six people comprised the first board appointed in May 2008."},
+ {cat:"Organisation & Governance",rank:null,q:"In 2009, how many members graded throughout New Zealand?",a:"1008",wrong:["100","750","1250"],why:"The August 2009 grading round reached 1008 members, the largest in ITFNZ history."},
+ {cat:"Organisation & Governance",rank:null,q:"Where did New Zealand place at the 2009 ITF World Championships?",a:"Second in the world",wrong:["First in the world","Third in the world","Fourth in the world"],why:"New Zealand placed second with 13 gold, 10 silver and 9 bronze medals."},
+ {cat:"2010–2024",rank:null,q:"Who was promoted to Master at the 2010 International Instructors Course and became New Zealand’s fourth Master?",a:"James Rimmer",wrong:["Brendan Doogan","Grant Eccles","Brett Kraiger"],why:"James Rimmer was promoted to 7th dan and became ITFNZ’s fourth Master."},
+ {cat:"2010–2024",rank:null,q:"Which earthquake affected New Zealand in February 2011?",a:"The Christchurch earthquake",wrong:["The Napier earthquake","The Wellington earthquake","The Kaikoura earthquake"],why:"The February 2011 earthquake affected much of the South Island."},
+ {cat:"2010–2024",rank:null,q:"What did New Zealand achieve at the 2011 ITF World Championships in Wellington?",a:"Best Overall Country",wrong:["Best Overall Junior Country only","Second place overall","Four gold medals"],why:"New Zealand won 20 gold, 12 silver and 10 bronze and took the Best Overall Country title."},
+ {cat:"2010–2024",rank:null,q:"Which award did Peter Graham receive in Perth in 2011?",a:"Induction into the Australasian Martial Arts Hall of Fame",wrong:["ITF Lifetime Achievement Award","Sport New Zealand Coach of the Year","New Zealand Sports Hall of Fame induction"],why:"Peter Graham was inducted for his involvement of more than 30 years."},
+ {cat:"2010–2024",rank:null,q:"What did New Zealand win at the 2015 ITF World Championships?",a:"Best Overall Country",wrong:["The junior trophy only","Second place overall","The best overall male trophy only"],why:"New Zealand won the Best Overall Country title for the second time."},
+ {cat:"2010–2024",rank:null,q:"Which ITKD member received the Outstanding Country award at the 2017 ITF Congress?",a:"The ITKD organisation, accepted by Master Evan Davidson",wrong:["Master James Rimmer","Master Gray Patterson","Master Paul McPhail"],why:"The Outstanding Country award was accepted by Master Evan Davidson."},
+ {cat:"2010–2024",rank:null,q:"Who became ITKD President in May 2018?",a:"Master Gray Patterson",wrong:["Master Evan Davidson","Master Mahesh Bhana","Master James Rimmer"],why:"Master Gray Patterson took over from Master Evan Davidson."},
+ {cat:"2010–2024",rank:null,q:"Who became the first New Zealand female Master in 2020?",a:"Christine Young-Jasberg",wrong:["Rose Cherrington","Carolina Dillen","Frances Lloyd"],why:"Christine Young-Jasberg gained this distinction in March 2020."},
+ {cat:"2010–2024",rank:null,q:"Which app became the main online resource used by instructors during the 2020 COVID-19 lockdown?",a:"Zoom",wrong:["Microsoft Teams","Skype","Google Classroom"],why:"Many ITKD instructors moved clubs online mainly through Zoom."},
+ {cat:"2010–2024",rank:null,q:"Who became ITKD CEO in January 2021?",a:"Alex Hayton",wrong:["Mike Thompson","Shaun Tolley","Dennis Burns"],why:"Alex Hayton succeeded Mike Thompson, who had held the role for 11 years."},
+ {cat:"2010–2024",rank:null,q:"Who were promoted to ITKD’s first Grand Masters in December 2021?",a:"Evan Davidson and Paul McPhail",wrong:["James Rimmer and Mahesh Bhana","Gray Patterson and Andrew Salton","Peter Graham and Ian Campbell"],why:"Grand Master Evan Davidson was promoted in November, followed by Grand Master Paul McPhail shortly after."}
+];
+
 const all = [];
 const seen = new Set();
 for (const t of TERMS) {
@@ -57,10 +115,10 @@ for (const t of TERMS) {
     {cat:t.cat,rank:t.rank,q:`What does “${t.ko}” mean in English?`,a:t.en,type:"term",en:t.en,ko:t.ko,why:`${t.ko} = ${t.en} (as listed in the syllabus).`,course:COLOURED_BELT_COURSE}
   ]) { if(!seen.has(q.q.toLowerCase())) {seen.add(q.q.toLowerCase());all.push(q)} }
 }
-for(const [facts,course] of [[FACTS,COLOURED_BELT_COURSE],[PERSONNEL_FACTS,ITKD_GOVERNANCE_COURSE]]){
+for(const [facts,course] of [[FACTS,COLOURED_BELT_COURSE],[PERSONNEL_FACTS,ITKD_GOVERNANCE_COURSE],[HISTORY_FACTS,ITKD_HISTORY_COURSE]]){
  for(const f of facts){
   const key=f.type==="diagram"?`${f.q}::${f.rank}`.toLowerCase():f.q.toLowerCase();
-  if(!seen.has(key)){seen.add(key);all.push({...f,type:f.type||"fact",course})}
+  if(!seen.has(key)){seen.add(key);all.push({...f,cat:course===ITKD_HISTORY_COURSE?ITKD_HISTORY_TOPIC:f.cat,type:f.type||"fact",course})}
  }
 }
 const topics = [...new Set(all.map(q=>q.cat))].sort();
