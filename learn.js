@@ -1,0 +1,53 @@
+const PATTERN_LEARN_DETAILS=[
+ {pattern:"Chon-Ji",returnFoot:"Left",meaning:"The name means “Heaven and Earth.” It symbolizes creation or the beginning of human history, so it is the first pattern taught to beginners. Its two similar halves represent Heaven and Earth."},
+ {pattern:"Dan-Gun",returnFoot:"Left",meaning:"Named for Dan-Gun, the legendary founder of Korea, traditionally said to have founded the country in 2333 BCE."},
+ {pattern:"Do-San",returnFoot:"Right",meaning:"Do-San was the pen name of patriot Ahn Chang-Ho (1878–1938). Its 24 movements represent his life-long work for education in Korea and Korean independence."},
+ {pattern:"Won-Hyo",returnFoot:"Right",meaning:"Named for the noted monk Won-Hyo, who introduced Buddhism to the Silla Dynasty in 686 CE."},
+ {pattern:"Yul-Gok",returnFoot:"Left",meaning:"Yul-Gok was the pen name of philosopher and scholar Yi-I (1536–1584), known as the “Confucius of Korea.” Its 38 movements refer to his birthplace at 38° latitude, and the diagram represents a scholar."},
+ {pattern:"Joong-Gun",returnFoot:"Left",meaning:"Named for patriot Ahn Joong-Gun, who assassinated Japanese governor-general Hiro-Bumi Ito, a leading figure in the Korea-Japan merger. The 32 movements represent Ahn’s age when he was executed at Lui-Shung prison in 1910."},
+ {pattern:"Toi-Gye",returnFoot:"Right",meaning:"Toi-Gye was the pen name of 16th-century scholar Yi Hwang, an authority on neo-Confucianism. Its 37 movements refer to his birthplace at 37° latitude, and the diagram represents a scholar."},
+ {pattern:"Hwa-Rang",returnFoot:"Right",meaning:"Named for the Hwa-Rang youth group, which began in the Silla Dynasty in the early 7th century. The 29 movements refer to the 29th Infantry Division, where Taekwon-Do developed into maturity."},
+ {pattern:"Choong-Moo",returnFoot:"Left",meaning:"Named for Admiral Yi Soon-Sin of the Lee Dynasty, who was reputed to have invented the armoured Kobukson ship in 1592, a precursor to the modern submarine. The final left-hand attack symbolizes his death and unrealized potential, constrained by loyalty to the king."}
+];
+
+function getPatternMovementCount(pattern) {
+ const movementQuestion=all.find(question=>
+  question.cat==="Patterns"&&question.q===`How many movements are in ${pattern} Tul?`
+ );
+ if(!movementQuestion)throw new Error(`Missing movement count for ${pattern}.`);
+ return movementQuestion.a;
+}
+
+function renderPatterns() {
+ const diagrams=all.filter(question=>question.cat==="Patterns"&&question.type==="diagram");
+ const patterns=diagrams.map(question=>{
+  const details=PATTERN_LEARN_DETAILS.find(pattern=>pattern.pattern===question.a);
+  if(!details)throw new Error(`Missing learning details for ${question.a}.`);
+  if(!question.image)throw new Error(`Missing diagram for ${question.a}.`);
+  return `<article class="learn-pattern">
+   <img class="learn-pattern-image" src="${escapeHtml(question.image)}" alt="${escapeHtml(question.a)} pattern diagram">
+   <div class="learn-pattern-content">
+    <div class="learn-pattern-heading"><h3>${escapeHtml(question.a)}</h3><span class="tag">${escapeHtml(question.rank)}</span></div>
+    <dl class="pattern-facts">
+     <div><dt>Movements</dt><dd>${escapeHtml(getPatternMovementCount(question.a))}</dd></div>
+     <div><dt>Return foot</dt><dd>${escapeHtml(details.returnFoot)}</dd></div>
+    </dl>
+    <p>${escapeHtml(details.meaning)}</p>
+   </div>
+  </article>`;
+ }).join("");
+ document.getElementById("patternList").innerHTML=patterns;
+}
+
+function renderBeltMeanings() {
+ const meanings=all.filter(question=>question.cat==="Belt colours");
+ document.getElementById("beltMeaningList").innerHTML=meanings.map(question=>`
+  <article class="belt-meaning">
+   <span class="tag">${escapeHtml(question.rank)}</span>
+   <p>${escapeHtml(question.a)}</p>
+  </article>
+ `).join("");
+}
+
+renderPatterns();
+renderBeltMeanings();
