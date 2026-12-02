@@ -5,6 +5,15 @@ function escapeHtml(value) {
  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+function answersEqual(expected,actual) {
+ if(Array.isArray(expected))return Array.isArray(actual)&&expected.length===actual.length&&expected.every((value,index)=>value===actual[index]);
+ return expected===actual;
+}
+
+function renderOrderedAnswer(label,values) {
+ return `<div class="ordered-review"><strong>${escapeHtml(label)}</strong><ol>${values.map(value=>`<li>${escapeHtml(value)}</li>`).join("")}</ol></div>`;
+}
+
 function questionKey(question) {
  return question.type==="diagram"?`${question.q}::${question.rank}`:question.q;
 }

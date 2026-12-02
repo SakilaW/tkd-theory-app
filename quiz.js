@@ -41,6 +41,7 @@ function shuffle(items) {
 }
 
 function buildOptions(question) {
+ if(question.type==="ordering")return shuffle([...question.a]);
  let wrong=question.wrong?[...question.wrong]:[];
  if(question.type==="term") {
   const pool=TERMS.filter(term=>term.en!==question.en||term.ko!==question.ko).map(term=>question.a===question.ko?term.ko:term.en);
@@ -58,7 +59,7 @@ function buildOptions(question) {
 function filtered() {
  if(!selectedCourse)return [];
  const courseQuestions=all.filter(question=>question.course===selectedCourse);
- if(selectedCourse===ITKD_GOVERNANCE_COURSE||selectedCourse===ITKD_HISTORY_COURSE)return courseQuestions;
+ if(selectedCourse!==COLOURED_BELT_COURSE)return courseQuestions;
  const selectedRanks=selectedValues("rank"),selectedTopics=selectedValues("topic");
  return courseQuestions.filter(question=>
   (!selectedRanks.length||selectedRanks.includes(question.rank||NO_RANK_LABEL))&&
@@ -87,7 +88,9 @@ function updateSetup() {
   ?"Choose one or more belt ranks and topics, or leave them unfiltered. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in."
   :selectedCourse===ITKD_HISTORY_COURSE
    ?"Choose how many New Zealand history questions to practise. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in."
-   :"Choose how many governance questions to practise. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in.";
+   :selectedCourse===ITF_GLOBAL_PERSONNEL_COURSE
+    ?"Practise the ITF global committees, their chairs, and listed members. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in."
+    :"Choose how many governance questions to practise. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in.";
  $("start").disabled=count===0;
 }
 
@@ -95,22 +98,44 @@ document.querySelectorAll('input[name="course"]').forEach(option=>option.addEven
 const courseTrack=$("courseOptions");
 const coursePrevious=$("coursePrevious");
 const courseNext=$("courseNext");
+const coursePosition=$("coursePosition");
+const courseCards=[...courseTrack.querySelectorAll(".course-option")];
+function currentCourseIndex() {
+ const viewportCenter=courseTrack.getBoundingClientRect().left+courseTrack.clientWidth/2;
+ let closestIndex=0,closestDistance=Infinity;
+ courseCards.forEach((card,index)=>{
+  const bounds=card.getBoundingClientRect();
+  const distance=Math.abs(bounds.left+bounds.width/2-viewportCenter);
+  if(distance<closestDistance) {
+   closestIndex=index;
+   closestDistance=distance;
+  }
+ });
+ return closestIndex;
+}
+
+function scrollToCourse(offset) {
+ const targetIndex=Math.max(0,Math.min(courseCards.length-1,currentCourseIndex()+offset));
+ const targetBounds=courseCards[targetIndex].getBoundingClientRect();
+ const trackBounds=courseTrack.getBoundingClientRect();
+ const trackPaddingLeft=parseFloat(getComputedStyle(courseTrack).paddingLeft)||0;
+ courseTrack.scrollTo({
+  left:courseTrack.scrollLeft+targetBounds.left-trackBounds.left-trackPaddingLeft,
+  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
+ });
+}
+
 function updateCourseCarouselControls() {
  coursePrevious.disabled=courseTrack.scrollLeft<=1;
  courseNext.disabled=courseTrack.scrollLeft+courseTrack.clientWidth>=courseTrack.scrollWidth-1;
  courseNext.hidden=courseNext.disabled;
+ coursePosition.textContent=`Path ${currentCourseIndex()+1} of ${courseCards.length}`;
 }
 coursePrevious.addEventListener("click",()=>{
- courseTrack.scrollBy({
-  left:-courseTrack.clientWidth*.8,
-  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
- });
+ scrollToCourse(-1);
 });
 courseNext.addEventListener("click",()=>{
- courseTrack.scrollBy({
-  left:courseTrack.clientWidth*.8,
-  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
- });
+ scrollToCourse(1);
 });
 courseTrack.addEventListener("scroll",updateCourseCarouselControls,{passive:true});
 window.addEventListener("resize",updateCourseCarouselControls);
@@ -155,9 +180,22 @@ $("clearTopics").addEventListener("click",()=>{
  document.querySelectorAll('input[name="topic"]:checked').forEach(option=>{option.checked=false});
  updateSetup();
 });
+document.addEventListener("click",event=>{
+ const target=event.target;
+ if(!(target instanceof Element))return;
+ document.querySelectorAll("details.multi-select[open]").forEach(details=>{
+  if(!details.contains(target))details.open=false;
+ });
+ const setup=$("setup");
+ if(setup.style.display==="none"||setup.contains(target)||!selectedCourse)return;
+ const selectedOption=document.querySelector('input[name="course"]:checked');
+ if(selectedOption)selectedOption.checked=false;
+ updateSetup();
+});
 
 function start(list=null) {
  submittingQuiz=false;
+ $("learnHomePanel").hidden=true;
  let pool=list||filtered();
  pool=shuffle([...pool]);
  const count=list?pool.length:$("count").value==="all"?pool.length:Number($("count").value);
@@ -183,6 +221,14 @@ function render() {
  $("questionText").textContent=question.q;
  $("questionMedia").innerHTML=question.image?`<img class="pattern-diagram" src="${escapeHtml(question.image)}" alt="Pattern diagram for visual identification question">`:"";
  $("options").innerHTML="";
+ if(question.type==="ordering") {
+  renderOrderingOptions(question);
+  $("prev").disabled=index===0;
+  $("next").style.display=index===quiz.length-1?"none":"inline-block";
+  $("submit").style.display=index===quiz.length-1?"inline-block":"none";
+  updateAnsweredProgress();
+  return;
+ }
  question.options.forEach((option,i)=>{
   const button=document.createElement("button");
   button.className="option"+(answers[index]===option?" selected":"");
@@ -202,6 +248,97 @@ function render() {
  updateAnsweredProgress();
 }
 
+function renderOrderingOptions(question,focusTarget=null) {
+ const options=$("options");
+ const hint=document.createElement("p");
+ hint.className="ordering-hint";
+ hint.textContent="Drag the grip to reorder, or use the arrow buttons.";
+ const list=document.createElement("ol");
+ list.className="ordering-options";
+ list.setAttribute("aria-label","Rank from most senior to least senior");
+ const order=Array.isArray(answers[index])?answers[index]:question.options;
+ order.forEach((name,position)=>{
+  const item=document.createElement("li");
+  item.className="ordering-option";
+  item.dataset.index=String(position);
+  const grip=document.createElement("span");
+  grip.className="ordering-grip";
+  grip.draggable=true;
+  grip.setAttribute("aria-hidden","true");
+  grip.textContent="⠿";
+  const number=document.createElement("span");
+  number.className="ordering-number";
+  number.textContent=String(position+1);
+  const label=document.createElement("span");
+  label.className="ordering-name";
+  label.textContent=name;
+  const controls=document.createElement("span");
+  controls.className="ordering-controls";
+  for(const [direction,text,disabled] of [
+   ["up","Move up",position===0],
+   ["down","Move down",position===order.length-1]
+  ]) {
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="secondary ordering-move";
+   button.textContent=direction==="up"?"↑":"↓";
+   button.setAttribute("aria-label",`${text}: ${name}`);
+   button.disabled=disabled;
+   button.dataset.focusTarget=`${direction}-${position}`;
+   button.addEventListener("click",()=>{
+    const updated=[...order];
+    if(direction==="up") {
+     [updated[position-1],updated[position]]=[updated[position],updated[position-1]];
+    } else {
+     [updated[position],updated[position+1]]=[updated[position+1],updated[position]];
+    }
+    answers[index]=updated;
+    renderOrderingOptions(question,`${direction}-${direction==="up"?position-1:position+1}`);
+    updateAnsweredProgress();
+   });
+   controls.appendChild(button);
+  }
+  item.append(grip,number,label,controls);
+  item.addEventListener("dragstart",event=>{
+   event.dataTransfer.setData("text/plain",String(position));
+   event.dataTransfer.effectAllowed="move";
+   item.classList.add("is-dragging");
+  });
+  item.addEventListener("dragend",()=>item.classList.remove("is-dragging","drop-target"));
+  item.addEventListener("dragenter",event=>{
+   event.preventDefault();
+   if(!item.classList.contains("is-dragging"))item.classList.add("drop-target");
+  });
+  item.addEventListener("dragleave",event=>{
+   if(!item.contains(event.relatedTarget))item.classList.remove("drop-target");
+  });
+  item.addEventListener("dragover",event=>{
+   event.preventDefault();
+   event.dataTransfer.dropEffect="move";
+  });
+  item.addEventListener("drop",event=>{
+   event.preventDefault();
+   item.classList.remove("drop-target");
+   const from=Number(event.dataTransfer.getData("text/plain"));
+   const to=Number(item.dataset.index);
+   if(from===to||!Number.isInteger(from)||!Number.isInteger(to))return;
+   const updated=[...order];
+   const [moved]=updated.splice(from,1);
+   updated.splice(to,0,moved);
+   answers[index]=updated;
+   renderOrderingOptions(question);
+   updateAnsweredProgress();
+  });
+  list.appendChild(item);
+ });
+ options.replaceChildren(hint,list);
+ if(focusTarget)options.querySelector(`[data-focus-target="${focusTarget}"]`)?.focus();
+}
+
+function isCorrectAnswer(question,answer) {
+ return answersEqual(question.a,answer);
+}
+
 function updateAnsweredProgress() {
  const answered=answers.filter(answer=>answer!==null).length;
  const percent=Math.round(answered/quiz.length*100);
@@ -219,7 +356,7 @@ function renderBreakdown() {
    summary.a++;
    summary.seen++;
    summary.total++;
-   if(answers[i]===question.a)summary.c++;
+   if(isCorrectAnswer(question,answers[i]))summary.c++;
   });
   return (order||Object.keys(groups).sort()).filter(name=>groups[name]).map(name=>{
    const summary=groups[name];
@@ -245,13 +382,25 @@ function showResultView(view) {
 }
 
 function renderReview() {
- const reviews=quiz.map((question,index)=>({question,index,isCorrect:answers[index]===question.a}))
+ const reviews=quiz.map((question,index)=>({question,index,isCorrect:isCorrectAnswer(question,answers[index])}))
   .filter(review=>!reviewIncorrectOnly||!review.isCorrect);
  $("reviewCount").textContent=reviewIncorrectOnly
   ?`Showing ${reviews.length} incorrect or unanswered question${reviews.length===1?"":"s"}`
   :`Showing all ${reviews.length} questions`;
  $("reviewList").innerHTML=reviews.map(({question,index,isCorrect})=>{
   const selectedAnswer=answers[index];
+  if(question.type==="ordering") {
+   const orderingReview=selectedAnswer===null
+    ?'<p class="muted">Not answered</p>'
+    :renderOrderedAnswer(isCorrect?"Your order · Correct":"Your order",selectedAnswer);
+   return `<article class="review">
+    <span class="tag">${escapeHtml(question.cat)}</span><span class="tag">${escapeHtml(question.rank||NO_RANK_LABEL)}</span>
+    <p><strong>${index+1}. ${escapeHtml(question.q)}</strong></p>
+    ${orderingReview}
+    ${renderOrderedAnswer("Correct order",question.a)}
+    ${question.why?`<p class="muted">${escapeHtml(question.why)}</p>`:""}
+   </article>`;
+  }
   const options=question.options.map((option,optionIndex)=>{
    const isCorrectOption=option===question.a;
    const isSelected=option===selectedAnswer;
@@ -274,7 +423,7 @@ async function submitQuiz() {
  if(submittingQuiz)return;
  submittingQuiz=true;
  $("submit").disabled=true;
- const correct=quiz.reduce((total,question,i)=>total+(answers[i]===question.a?1:0),0);
+ const correct=quiz.reduce((total,question,i)=>total+(isCorrectAnswer(question,answers[i])?1:0),0);
  const percent=Math.round(correct/quiz.length*100);
  const progress=loadProgress();
  progress.quizzes++;
@@ -306,7 +455,7 @@ async function submitQuiz() {
   const key=questionKey(question);
   const result=questions[key]||(questions[key]={a:0,c:0});
   result.a++;
-  if(answers[i]===question.a)result.c++;
+  if(isCorrectAnswer(question,answers[i]))result.c++;
  });
  localStorage.setItem("tkdQ",JSON.stringify(questions));
  renderBreakdown();
@@ -354,11 +503,12 @@ $("start").onclick=()=>start();
 $("newQuiz").onclick=()=>{
  $("results").style.display="none";
  $("setup").style.display="block";
+ $("learnHomePanel").hidden=false;
  document.body.classList.remove("quiz-active");
  window.scrollTo(0,0);
 };
 $("retryWrong").onclick=()=>{
- const wrong=quiz.filter((question,i)=>answers[i]!==question.a);
+ const wrong=quiz.filter((question,i)=>!isCorrectAnswer(question,answers[i]));
  start(wrong);
 };
 updateSetup();

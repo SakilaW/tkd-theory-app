@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiz · Taekwon-Do Theory</title>
-<link rel="stylesheet" href="styles.css?v=20261130a">
+<link rel="stylesheet" href="styles.css?v=20261203m">
 </head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="index.html">ITF TKD THEORY APP</a>
 <nav class="site-nav" aria-label="Main navigation">
 <a href="index.html" aria-current="page">Quiz</a>
+<a href="learn.html">Learn</a>
 <a href="progress.html">Progress</a>
 <a href="question-bank.html">Question Bank</a>
 <a href="updates.html">Updates</a>
@@ -24,20 +25,24 @@
 <p>Preparation for the theory component of the black belt grading.</p>
 </div>
 <fieldset class="course-picker">
-<legend class="visually-hidden">Choose what you're studying</legend>
-<div class="carousel-heading"><span class="carousel-title">Choose a study path</span></div>
+<legend class="visually-hidden">Choose a quiz path</legend>
+<div class="carousel-heading"><span class="carousel-title">Choose a quiz path</span></div>
 <div class="course-track-wrap">
-<div class="course-options" id="courseOptions" role="group" aria-label="Available study courses" tabindex="0">
+<div class="course-options" id="courseOptions" role="group" aria-label="Available quiz paths" tabindex="0">
 <label class="course-option course-technique"><input type="radio" name="course" value="Coloured Belt Techniques Syllabus"><span class="course-art"><span class="course-art-title">Syllabus</span></span><span class="course-copy"><small class="course-kicker">TECHNIQUE &amp; THEORY</small><strong>Coloured Belt Techniques</strong><small>Explore your syllabus by belt rank and topic.</small></span><span class="course-mark" aria-hidden="true"></span></label>
 <label class="course-option course-governance"><input type="radio" name="course" value="ITKD Governance"><span class="course-art"><span class="course-art-title">ITKD</span></span><span class="course-copy"><small class="course-kicker">PEOPLE &amp; ORGANISATION</small><strong>ITKD Governance</strong><small>Meet the people and structure behind ITKD.</small></span><span class="course-mark" aria-hidden="true"></span></label>
 <label class="course-option course-history"><input type="radio" name="course" value="History of Taekwon-Do in New Zealand"><span class="course-art"><span class="course-art-title">NZ History</span></span><span class="course-copy"><small class="course-kicker">FROM 1969 TO TODAY</small><strong>NZ Taekwon-Do History</strong><small>Explore the people and milestones behind ITKD.</small></span><span class="course-mark" aria-hidden="true"></span></label>
+<label class="course-option course-global"><input type="radio" name="course" value="ITF (Global) Personnel"><span class="course-art"><span class="course-art-title">ITF</span></span><span class="course-copy"><small class="course-kicker">COMMITTEES &amp; LEADERSHIP</small><strong>ITF (Global) Personnel</strong><small>Meet the people serving on ITF committees worldwide.</small></span><span class="course-mark" aria-hidden="true"></span></label>
 </div>
-<div class="carousel-controls carousel-overlay-controls" aria-label="Study path carousel controls">
-<button type="button" class="carousel-arrow carousel-floating-previous" id="coursePrevious" aria-label="Previous study path" disabled>←</button>
-<button type="button" class="carousel-arrow carousel-floating-next" id="courseNext" aria-label="Next study path">→</button>
+<div class="carousel-controls carousel-overlay-controls" aria-label="Quiz path carousel controls">
+<button type="button" class="carousel-arrow carousel-floating-previous" id="coursePrevious" aria-label="Previous quiz path" disabled>←</button>
+<button type="button" class="carousel-arrow carousel-floating-next" id="courseNext" aria-label="Next quiz path">→</button>
 </div>
 </div>
+<div class="carousel-footer">
 <p class="carousel-hint">Swipe or scroll to explore <span aria-hidden="true">·</span> Select a path to customise your quiz</p>
+<span class="carousel-position" id="coursePosition" role="status">Path 1 of 3</span>
+</div>
 </fieldset>
 <div id="quizOptions" hidden>
 <div class="controls">
@@ -65,6 +70,17 @@
 <p id="setupHint" class="muted"></p>
 <div class="actions"><button id="start">Start quiz</button></div>
 </div>
+</section>
+<section class="card learn-home-panel" id="learnHomePanel" aria-labelledby="learnHomeTitle">
+<a class="learn-home-link" href="learn.html">
+<span class="learn-home-art" aria-hidden="true"><span class="learn-home-art-title course-art-title">Learn</span></span>
+<span class="learn-home-copy">
+<span class="learn-home-kicker">READ &amp; EXPLORE</span>
+<span class="learn-home-title" id="learnHomeTitle">Explore patterns, belts, and global ITF personnel</span>
+<span class="learn-home-description">Discover pattern meanings, belt colours, and the people serving on ITF’s global committees.</span>
+<span class="learn-home-cta">Visit Learn <span aria-hidden="true">→</span></span>
+</span>
+</a>
 </section>
 <details class="sync-panel card">
 <summary><span>Sync progress across devices</span><span class="sync-badge" id="syncBadge">On this device</span></summary>
@@ -120,10 +136,10 @@
 </section>
 </section>
 </main>
-<script src="data.js?v=20261129"></script>
-<script src="shared.js?v=20261101"></script>
+<script src="data.js?v=20261203d"></script>
+<script src="shared.js?v=20261203"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js?v=20261110"></script>
-<script src="quiz.js?v=20261129"></script>
+<script src="quiz.js?v=20261203f"></script>
 </body>
 </html>
