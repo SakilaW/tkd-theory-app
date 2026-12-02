@@ -10,6 +10,30 @@ const PATTERN_LEARN_DETAILS=[
  {pattern:"Choong-Moo",returnFoot:"Left",meaning:"Named for Admiral Yi Soon-Sin of the Lee Dynasty, who was reputed to have invented the armoured Kobukson ship in 1592, a precursor to the modern submarine. The final left-hand attack symbolizes his death and unrealized potential, constrained by loyalty to the king."}
 ];
 
+const BELT_RANK_MARKS={
+ "White belt":"white",
+ "Yellow stripe":"yellow-stripe",
+ "Yellow belt":"yellow",
+ "Green stripe":"green-stripe",
+ "Green belt":"green",
+ "Blue stripe":"blue-stripe",
+ "Blue belt":"blue",
+ "Red stripe":"red-stripe",
+ "Red belt":"red",
+ "Black stripe":"black-stripe"
+};
+
+function beltRankClass(rank) {
+ const markerClass=BELT_RANK_MARKS[rank];
+ if(!markerClass)throw new Error(`Missing belt marker for ${rank}.`);
+ return markerClass;
+}
+
+function renderBeltRank(rank) {
+ const markerClass=beltRankClass(rank);
+ return `<span class="learn-belt-rank learn-belt-${markerClass}"><span class="belt-marker" aria-hidden="true"></span>${escapeHtml(rank)}</span>`;
+}
+
 function getPatternMovementCount(pattern) {
  const movementQuestion=all.find(question=>
   question.cat==="Patterns"&&question.q===`How many movements are in ${pattern} Tul?`
@@ -27,7 +51,7 @@ function renderPatterns() {
   return `<article class="learn-pattern">
    <img class="learn-pattern-image" src="${escapeHtml(question.image)}" alt="${escapeHtml(question.a)} pattern diagram">
    <div class="learn-pattern-content">
-    <div class="learn-pattern-heading"><h3>${escapeHtml(question.a)}</h3><span class="tag">${escapeHtml(question.rank)}</span></div>
+    <div class="learn-pattern-heading"><h3>${escapeHtml(question.a)}</h3>${renderBeltRank(question.rank)}</div>
     <dl class="pattern-facts">
      <div><dt>Movements</dt><dd>${escapeHtml(getPatternMovementCount(question.a))}</dd></div>
      <div><dt>Return foot</dt><dd>${escapeHtml(details.returnFoot)}</dd></div>
@@ -42,8 +66,8 @@ function renderPatterns() {
 function renderBeltMeanings() {
  const meanings=all.filter(question=>question.cat==="Belt colours");
  document.getElementById("beltMeaningList").innerHTML=meanings.map(question=>`
-  <article class="belt-meaning">
-   <span class="tag">${escapeHtml(question.rank)}</span>
+  <article class="belt-meaning belt-meaning-${beltRankClass(question.rank)}">
+   ${renderBeltRank(question.rank)}
    <p>${escapeHtml(question.a)}</p>
   </article>
  `).join("");

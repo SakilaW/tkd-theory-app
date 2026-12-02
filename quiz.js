@@ -96,22 +96,44 @@ document.querySelectorAll('input[name="course"]').forEach(option=>option.addEven
 const courseTrack=$("courseOptions");
 const coursePrevious=$("coursePrevious");
 const courseNext=$("courseNext");
+const coursePosition=$("coursePosition");
+const courseCards=[...courseTrack.querySelectorAll(".course-option")];
+function currentCourseIndex() {
+ const viewportCenter=courseTrack.getBoundingClientRect().left+courseTrack.clientWidth/2;
+ let closestIndex=0,closestDistance=Infinity;
+ courseCards.forEach((card,index)=>{
+  const bounds=card.getBoundingClientRect();
+  const distance=Math.abs(bounds.left+bounds.width/2-viewportCenter);
+  if(distance<closestDistance) {
+   closestIndex=index;
+   closestDistance=distance;
+  }
+ });
+ return closestIndex;
+}
+
+function scrollToCourse(offset) {
+ const targetIndex=Math.max(0,Math.min(courseCards.length-1,currentCourseIndex()+offset));
+ const targetBounds=courseCards[targetIndex].getBoundingClientRect();
+ const trackBounds=courseTrack.getBoundingClientRect();
+ const trackPaddingLeft=parseFloat(getComputedStyle(courseTrack).paddingLeft)||0;
+ courseTrack.scrollTo({
+  left:courseTrack.scrollLeft+targetBounds.left-trackBounds.left-trackPaddingLeft,
+  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
+ });
+}
+
 function updateCourseCarouselControls() {
  coursePrevious.disabled=courseTrack.scrollLeft<=1;
  courseNext.disabled=courseTrack.scrollLeft+courseTrack.clientWidth>=courseTrack.scrollWidth-1;
  courseNext.hidden=courseNext.disabled;
+ coursePosition.textContent=`Path ${currentCourseIndex()+1} of ${courseCards.length}`;
 }
 coursePrevious.addEventListener("click",()=>{
- courseTrack.scrollBy({
-  left:-courseTrack.clientWidth*.8,
-  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
- });
+ scrollToCourse(-1);
 });
 courseNext.addEventListener("click",()=>{
- courseTrack.scrollBy({
-  left:courseTrack.clientWidth*.8,
-  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
- });
+ scrollToCourse(1);
 });
 courseTrack.addEventListener("scroll",updateCourseCarouselControls,{passive:true});
 window.addEventListener("resize",updateCourseCarouselControls);
@@ -156,9 +178,22 @@ $("clearTopics").addEventListener("click",()=>{
  document.querySelectorAll('input[name="topic"]:checked').forEach(option=>{option.checked=false});
  updateSetup();
 });
+document.addEventListener("click",event=>{
+ const target=event.target;
+ if(!(target instanceof Element))return;
+ document.querySelectorAll("details.multi-select[open]").forEach(details=>{
+  if(!details.contains(target))details.open=false;
+ });
+ const setup=$("setup");
+ if(setup.style.display==="none"||setup.contains(target)||!selectedCourse)return;
+ const selectedOption=document.querySelector('input[name="course"]:checked');
+ if(selectedOption)selectedOption.checked=false;
+ updateSetup();
+});
 
 function start(list=null) {
  submittingQuiz=false;
+ $("learnHomePanel").hidden=true;
  let pool=list||filtered();
  pool=shuffle([...pool]);
  const count=list?pool.length:$("count").value==="all"?pool.length:Number($("count").value);
@@ -466,6 +501,7 @@ $("start").onclick=()=>start();
 $("newQuiz").onclick=()=>{
  $("results").style.display="none";
  $("setup").style.display="block";
+ $("learnHomePanel").hidden=false;
  document.body.classList.remove("quiz-active");
  window.scrollTo(0,0);
 };
