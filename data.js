@@ -34,7 +34,165 @@ const rankOptions = [...ranks,NO_RANK_LABEL];
 const COLOURED_BELT_COURSE = "Coloured Belt Techniques Syllabus";
 const ITKD_GOVERNANCE_COURSE = "ITKD Governance";
 const ITKD_HISTORY_COURSE = "History of Taekwon-Do in New Zealand";
+const ITF_GLOBAL_PERSONNEL_COURSE = "ITF (Global) Personnel";
 const ITKD_HISTORY_TOPIC = "Taekwon-Do in New Zealand";
+const GLOBAL_COMMITTEES = [
+ {name:"Appeal Tribunal",pending:true,members:[]},
+ {name:"Athletes’ Committee",chair:{name:"Master Hong Looi",country:"Ireland"},members:[
+  {name:"Master Gustavo Balbins",country:"Argentina"},
+  {name:"Master Stephen Tapilatu",country:"Netherlands"},
+  {name:"Master Lylian Doulay",country:"France"},
+  {name:"Master Julia Cross MBE",country:"Scotland"},
+  {name:"Sbn. See Kean Piew",country:"Malaysia"}
+ ]},
+ {name:"Audit, Risk and Compliance Committee",chair:{name:"Master Péter Poós",country:"Hungary"},members:[
+  {name:"Master Hallgeir Betele",country:"Norway"},
+  {name:"Mr. Victor Omar Landauro Torrealva",country:"Peru"}
+ ]},
+ {name:"Business & Marketing Committee",chair:{name:"Master Ryan Rampair",country:"Trinidad & Tobago"},members:[
+  {name:"Master Florencia Manifesto",country:"Argentina"},
+  {name:"Sbn. Gerardo Rossel, Prof. Dr.",country:"Argentina"},
+  {name:"Sbn. Neil Malhotra",country:"England"},
+  {name:"Master Felipe Diaz",country:"Colombia"},
+  {name:"Sbn. Jose Bolivar Garcia",country:"Dominican Republic"}
+ ]},
+ {name:"Children’s Development Committee",chair:{name:"Master Fabián Izquierdo",country:"Brazil"},members:[
+  {name:"Grand Master Donato Nardizzi",country:"England"},
+  {name:"Master Jamie Campins",country:"Scotland"},
+  {name:"Master Ernesto Santaniello",country:"Italy"},
+  {name:"Sbn. Andrea Manna",country:"Argentina"},
+  {name:"Sbn. Marisol Vicario",country:"Argentina"}
+ ]},
+ {name:"Coaches’ Committee",chair:{name:"Master Adrian Byrne",country:"Ireland"},members:[
+  {name:"Master Stephen Ryan",country:"Ireland"},
+  {name:"Sbn. Brendan Doogan",country:"New Zealand"},
+  {name:"Master Brandi Merritt",country:"Canada"},
+  {name:"Sbn. Luciano Iriarte",country:"Argentina"}
+ ]},
+ {name:"Development & Communications Committee",chair:{name:"Sbn. Daniel Schmidt, Dr.",country:"Germany"},members:[
+  {name:"Master Fabián Izquierdo",country:"Brazil"},
+  {name:"Sbn. Iván Rastalsky",country:"Argentina"},
+  {name:"Sbn. Zsuzsa Opra Szabó, M.Sc.",country:"Hungary"},
+  {name:"Sbn. Jayasilen Sivapragasam",country:"Malaysia"}
+ ]},
+ {name:"Disciplinary Committee",chair:{name:"Sbn. Ciprian Banea",country:"Romania"},members:[
+  {name:"Grand Master Rolf Becking",country:"Germany"},
+  {name:"Sbn. Valérie Gingras-Précourt",country:"Canada"}
+ ]},
+ {name:"Do and Ethics Committee",chair:{name:"Master Janel Gauthier, Prof. Dr.",country:"Canada"},members:[
+  {name:"Master Joliette Trân",country:"Canada"},
+  {name:"Master Andreu Martínez",country:"Spain"},
+  {name:"Grand Master Abelardo Benzaquen",country:"Argentina"}
+ ]},
+ {name:"Grand Masters Promotion Committee",chair:{name:"Grand Master Héctor Marano",country:"Argentina"},members:[
+  {name:"Grand Master Ung Kim Lan",country:"Germany"},
+  {name:"Grand Master Pierre Laquerre",country:"Canada"},
+  {name:"Grand Master Evan Davidson",country:"New Zealand"}
+ ]},
+ {name:"Harmony Committee",chair:{name:"Master Gastón Casero",country:"Argentina"},members:[
+  {name:"Sbn. Tarja Korhonen",country:"Finland"},
+  {name:"Sbn. Cinthia Bordón",country:"Paraguay"},
+  {name:"Sbn. Eduardo Quinteros",country:"Spain"}
+ ]},
+ {name:"Inclusion Committee",chair:{name:"Master John McIlvaney",country:"Scotland"},members:[
+  {name:"Master Pat Barry",country:"Ireland"}
+ ]},
+ {name:"IT Committee",chair:{name:"Grand Master Harry Vones",country:"Germany",role:"Chairman"},members:[
+  {name:"Grand Master Alberto Katz",country:"Argentina"}
+ ]},
+ {name:"Medical & Anti-Doping Committee",chair:{name:"Sbn. Sabina Mason",country:"Ireland"},members:[
+  {name:"Master Ana Ghadir, Dr.",country:"Germany"},
+  {name:"Dr. Orsolya Erseki",country:"Hungary"},
+  {name:"Master Håkan Magnusson Lang, Dr.",country:"Sweden"},
+  {name:"Dr. Hanna Sareila",country:"Finland"},
+  {name:"Dr. Sergio Marissi",country:"Argentina"},
+  {name:"Mr. Kirk Lee",country:"England"}
+ ]},
+ {name:"Merger Committee",chair:{name:"Master Gustavo Livon",country:"Brazil"},members:[
+  {name:"Master Brian Buck",country:"Costa Rica"},
+  {name:"Master Slavko Jereb",country:"Croatia"},
+  {name:"Dr. Daniela Morabes",country:"Argentina"}
+ ]},
+ {name:"National Associations Committee",chair:{name:"Master Rod Johnson",country:"Canada"},members:[
+  {name:"Sbn. Patricia Gray",country:"England"},
+  {name:"Master Ryan Rampair",country:"Trinidad & Tobago"},
+  {name:"Sbn. Tafita Rakotoarisoa",country:"Madagascar"},
+  {name:"Master Mariusz Steckiewcz",country:"Vietnam"},
+  {name:"Sbn. Soledad Serrano",country:"Argentina"}
+ ]},
+ {name:"Technical & Instruction Committee",chair:{name:"Grand Master Héctor Marano",country:"Argentina"},members:[
+  {name:"Grand Master Ung Kim Lan",country:"Germany"},
+  {name:"Grand Master Pierre Laquerre",country:"Canada"},
+  {name:"Grand Master Paul McPhail",country:"New Zealand"},
+  {name:"Grand Master Jerzy Jedut",country:"Poland"},
+  {name:"Master Virginia Dionisi",country:"Belgium"}
+ ]},
+ {name:"Tournament Committee",chair:{name:"Grand Master Coos van den Heuvel",country:"Netherlands"},members:[
+  {name:"Grand Master Per Christian Garnaes",country:"Norway"},
+  {name:"Master Giovanni Cecconato",country:"Italy"}
+ ]},
+ {name:"Umpire Committee",chair:{name:"Grand Master Abelardo Benzaquén",country:"Argentina"},members:[
+  {name:"Grand Master Rubén Suárez",country:"USA"},
+  {name:"Grand Master Gordon Wallace",country:"Scotland"},
+  {name:"Master Kurt Ottesen",country:"Canada"}
+ ]},
+ {name:"Women’s Committee",lead:{name:"Grand Master Azucena Zorzón",country:"Argentina"},members:[
+  {name:"Master Anne Marie Kinsella",country:"Ireland"},
+  {name:"Sbn. Dorota Mazur",country:"Poland"},
+  {name:"Dr. Daniela Morabes",country:"Argentina"},
+  {name:"Sbn. Cassandra White",country:"France"},
+  {name:"Ms. Yu-Shih Lin",country:"Chinese Taipei"}
+ ]}
+];
+const globalCommitteeChairs=[...new Set(GLOBAL_COMMITTEES.flatMap(committee=>committee.chair?[committee.chair.name]:[]))];
+const globalCommitteeCountries=[...new Set(GLOBAL_COMMITTEES.flatMap(committee=>[
+ committee.chair?.country,committee.lead?.country,...committee.members.map(member=>member.country)
+].filter(Boolean)))];
+const GLOBAL_PERSONNEL_FACTS=GLOBAL_COMMITTEES.flatMap(committee=>{
+ const questions=[];
+ if(committee.chair) {
+  questions.push({
+   cat:"ITF Committees",rank:null,
+   q:`Who chairs the ${committee.name}?`,
+   a:committee.chair.name,
+   wrong:globalCommitteeChairs.filter(name=>name!==committee.chair.name).slice(0,3),
+   why:`${committee.chair.name} is listed as chair of the ${committee.name}.`
+  });
+  questions.push({
+   cat:"ITF Committees",rank:null,
+   q:`Which country is listed for ${committee.chair.name} as chair of the ${committee.name}?`,
+   a:committee.chair.country,
+   wrong:globalCommitteeCountries.filter(country=>country!==committee.chair.country).slice(0,3),
+   why:`The ITF page lists ${committee.chair.name} from ${committee.chair.country} as chair of the ${committee.name}.`
+  });
+ }
+ if(committee.lead) {
+  questions.push({
+   cat:"ITF Committees",rank:null,
+   q:`Who is listed first on the ${committee.name} page?`,
+   a:committee.lead.name,
+   wrong:globalCommitteeChairs.filter(name=>name!==committee.lead.name).slice(0,3),
+   why:`The ITF page lists ${committee.lead.name} first for the ${committee.name}.`
+  });
+  questions.push({
+   cat:"ITF Committees",rank:null,
+   q:`Which country is listed for ${committee.lead.name} on the ${committee.name} page?`,
+   a:committee.lead.country,
+   wrong:globalCommitteeCountries.filter(country=>country!==committee.lead.country).slice(0,3),
+   why:`The ITF page lists ${committee.lead.name} from ${committee.lead.country} for the ${committee.name}.`
+  });
+ }
+ for(const member of committee.members) {
+  questions.push({
+   cat:"ITF Committees",rank:null,
+   q:`Which country is listed for ${member.name} on the ${committee.name} page?`,
+   a:member.country,
+   wrong:globalCommitteeCountries.filter(country=>country!==member.country).slice(0,3),
+   why:`The ITF page lists ${member.name} from ${member.country} under the ${committee.name}.`
+  });
+ }
+ return questions;
+});
 const PERSONNEL_FACTS = [
  {cat:"ITKD Personnel",rank:null,q:"Who is the ITKD President?",a:"Master Gray Patterson",wrong:["Master Kane Raukura","Grand Master Paul McPhail","Master Kevin Joe"]},
  {cat:"ITKD Personnel",rank:null,q:"Who are the elected ITKD Board members?",a:"Master Kane Raukura; Mr Nick Lourantos; Master Kevin Joe; Mr Bjarne Morris",wrong:["Mrs Fiona Parrant; Ms Karen Long; Mr Mitchell Alexander","Grand Master Evan Davidson; Grand Master Paul McPhail; Mr Brendan Doogan","Mr Matt and Mrs Lisa Davey; Mrs Natasha Iotua; Mrs Karen Atrill"]},
@@ -131,7 +289,7 @@ for (const t of TERMS) {
     {cat:t.cat,rank:t.rank,q:`What does “${t.ko}” mean in English?`,a:t.en,type:"term",en:t.en,ko:t.ko,why:`${t.ko} = ${t.en} (as listed in the syllabus).`,course:COLOURED_BELT_COURSE}
   ]) { if(!seen.has(q.q.toLowerCase())) {seen.add(q.q.toLowerCase());all.push(q)} }
 }
-for(const [facts,course] of [[FACTS,COLOURED_BELT_COURSE],[PERSONNEL_FACTS,ITKD_GOVERNANCE_COURSE],[HISTORY_FACTS,ITKD_HISTORY_COURSE]]){
+for(const [facts,course] of [[FACTS,COLOURED_BELT_COURSE],[PERSONNEL_FACTS,ITKD_GOVERNANCE_COURSE],[HISTORY_FACTS,ITKD_HISTORY_COURSE],[GLOBAL_PERSONNEL_FACTS,ITF_GLOBAL_PERSONNEL_COURSE]]){
  for(const f of facts){
   const key=f.type==="diagram"?`${f.q}::${f.rank}`.toLowerCase():f.q.toLowerCase();
   if(!seen.has(key)){seen.add(key);all.push({...f,cat:course===ITKD_HISTORY_COURSE?ITKD_HISTORY_TOPIC:f.cat,type:f.type||"fact",course})}

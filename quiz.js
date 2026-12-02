@@ -59,7 +59,7 @@ function buildOptions(question) {
 function filtered() {
  if(!selectedCourse)return [];
  const courseQuestions=all.filter(question=>question.course===selectedCourse);
- if(selectedCourse===ITKD_GOVERNANCE_COURSE||selectedCourse===ITKD_HISTORY_COURSE)return courseQuestions;
+ if(selectedCourse!==COLOURED_BELT_COURSE)return courseQuestions;
  const selectedRanks=selectedValues("rank"),selectedTopics=selectedValues("topic");
  return courseQuestions.filter(question=>
   (!selectedRanks.length||selectedRanks.includes(question.rank||NO_RANK_LABEL))&&
@@ -88,7 +88,9 @@ function updateSetup() {
   ?"Choose one or more belt ranks and topics, or leave them unfiltered. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in."
   :selectedCourse===ITKD_HISTORY_COURSE
    ?"Choose how many New Zealand history questions to practise. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in."
-   :"Choose how many governance questions to practise. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in.";
+   :selectedCourse===ITF_GLOBAL_PERSONNEL_COURSE
+    ?"Practise the ITF global committees, their chairs, and listed members. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in."
+    :"Choose how many governance questions to practise. Answers are revealed after you submit. Progress is saved in this browser and synced when you sign in.";
  $("start").disabled=count===0;
 }
 

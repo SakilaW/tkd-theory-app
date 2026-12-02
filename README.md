@@ -1,6 +1,6 @@
 # tkd-theory-app
 
-A static Taekwon-Do theory study app. Open `index.html` to set up and take a quiz, `learn.html` to study pattern and belt-colour meanings, `progress.html` to review saved progress, `question-bank.html` to search the question bank, or `updates.html` to view the update log.
+A static Taekwon-Do theory study app. Open `index.html` to set up and take a quiz, `learn.html` to study pattern and belt-colour meanings and ITF (Global) Personnel, `progress.html` to review saved progress, `question-bank.html` to search the question bank, or `updates.html` to view the update log.
 
 The pages share question data in `data.js`, common styling in `styles.css`, and browser storage helpers in `shared.js`. Progress is always saved in this browser; sign in to sync it between devices.
 

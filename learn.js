@@ -73,5 +73,24 @@ function renderBeltMeanings() {
  `).join("");
 }
 
+function renderGlobalPersonnel() {
+ document.getElementById("globalCommitteeList").innerHTML=GLOBAL_COMMITTEES.map(committee=>{
+  const person=committee.chair||committee.lead;
+  const label=committee.chair
+   ?committee.chair.role||"Chair"
+   :committee.lead
+    ?"Listed first (chair role not specified)"
+    :"Chair";
+  const leadership=person
+   ?`<div class="global-committee-lead"><span class="global-committee-label">${escapeHtml(label)}</span><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.country)}</span></div>`
+   :`<div class="global-committee-lead"><span class="global-committee-label">${escapeHtml(label)}</span><strong>${committee.pending?"Pending":"Not listed"}</strong></div>`;
+  const members=committee.members.length
+   ?`<h4>Members</h4><ul class="global-personnel-list">${committee.members.map(member=>`<li><span class="global-personnel-name">${escapeHtml(member.name)}</span><span class="global-personnel-country">${escapeHtml(member.country)}</span></li>`).join("")}</ul>`
+   :`<p class="global-committee-empty">No members are listed on the ITF page.</p>`;
+  return `<article class="global-committee"><h3>${escapeHtml(committee.name)}</h3>${leadership}${members}</article>`;
+ }).join("");
+}
+
 renderPatterns();
 renderBeltMeanings();
+renderGlobalPersonnel();
