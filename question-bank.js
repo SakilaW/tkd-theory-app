@@ -29,7 +29,7 @@ function renderBank() {
   <span class="tag">${escapeHtml(question.cat)}</span><span class="tag">${escapeHtml(question.rank||NO_RANK_LABEL)}</span>
   <h3>${escapeHtml(question.q)}</h3>
   ${question.image?`<img class="pattern-diagram" src="${escapeHtml(question.image)}" alt="Pattern diagram for ${escapeHtml(question.pattern||question.a)}">`:""}
-  <p><strong>Answer:</strong> ${escapeHtml(question.a)}</p>
+  ${Array.isArray(question.a)?renderOrderedAnswer("Correct order",question.a):`<p><strong>Answer:</strong> ${escapeHtml(question.a)}</p>`}
   ${question.wrong?.length?`<p class="muted"><strong>Other listed answers:</strong> ${question.wrong.map(escapeHtml).join(" · ")}</p>`:""}
   ${question.why?`<p class="muted">${escapeHtml(question.why)}</p>`:""}
  </article>`).join("");

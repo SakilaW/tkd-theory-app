@@ -49,7 +49,8 @@ const PERSONNEL_FACTS = [
  {cat:"ITKD Personnel",rank:null,q:"Which ITF Standing Committee does Mr Brendan Doogan serve on?",a:"Coaches' Committee",wrong:["Grand Masters Promotion Committee","Technical and Instruction Committee","Information Technology Committee"]},
  {cat:"ITKD Personnel",rank:null,q:"Who is the Midlands Instructor Development Officer?",a:"Grand Master James Rimmer",wrong:["Master Mahesh Bhana","Master Gray Patterson","Grand Master Paul McPhail"]},
  {cat:"ITKD Personnel",rank:null,q:"Who is the Auckland North and Counties Manukau Instructor Development Officer?",a:"Master Mahesh Bhana",wrong:["Grand Master James Rimmer","Master Gray Patterson","Master Kane Raukura"]},
- {cat:"ITKD Personnel",rank:null,q:"Who is the Wellington and South Island Instructor Development Officer?",a:"Master Gray Patterson",wrong:["Master Mahesh Bhana","Grand Master James Rimmer","Master Kevin Joe"]}
+ {cat:"ITKD Personnel",rank:null,q:"Who is the Wellington and South Island Instructor Development Officer?",a:"Master Gray Patterson",wrong:["Master Mahesh Bhana","Grand Master James Rimmer","Master Kevin Joe"]},
+ {cat:"ITKD Personnel",rank:null,q:"Rank these senior instructors by seniority, from most senior to least senior",type:"ordering",a:["Grand Master Evan Davidson (9th dan)","Grand Master Paul McPhail (9th dan)","Grand Master Rocky Rounthwaite (9th dan)","Grand Master James Rimmer (9th dan)","Grand Master Mahesh Bhana (9th dan)","Master Gray Patterson (8th dan)","Master Matthew Breen (8th dan)","Master Steve Pellow (7th dan)"]}
 ];
 
 const HISTORY_FACTS = [

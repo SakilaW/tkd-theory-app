@@ -49,6 +49,18 @@ function renderHistory() {
   const questions=Array.isArray(attempt.questions)?attempt.questions:[];
   const reviewedQuestions=questions.map((question,questionIndex)=>{
    const selected=question.selected;
+   if(Array.isArray(question.a)) {
+    const orderingReview=selected===null
+     ?'<p class="muted">Not answered</p>'
+     :renderOrderedAnswer(answersEqual(question.a,selected)?"Your order · Correct":"Your order",selected);
+    return `<article class="review history-review">
+     <span class="tag">${escapeHtml(question.cat||"")}</span><span class="tag">${escapeHtml(question.rank||NO_RANK_LABEL)}</span>
+     <p><strong>${questionIndex+1}. ${escapeHtml(question.q||"")}</strong></p>
+     ${orderingReview}
+     ${renderOrderedAnswer("Correct order",question.a)}
+     ${question.why?`<p class="muted">${escapeHtml(question.why)}</p>`:""}
+    </article>`;
+   }
    const options=(Array.isArray(question.options)?question.options:[]).map((option,optionIndex)=>{
     const correct=option===question.a;
     const chosen=option===selected;
