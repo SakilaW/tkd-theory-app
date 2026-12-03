@@ -30,7 +30,7 @@ function updateFilterSummary(name,summaryId,allLabel,selectedLabel) {
  $(summaryId).textContent=selected.length?`${selected.length} ${selectedLabel} selected`:allLabel;
 }
 
-let quiz=[],answers=[],index=0,reviewIncorrectOnly=false,submittingQuiz=false;
+let quiz=[],answers=[],checkedAnswers=[],index=0,reviewIncorrectOnly=false,submittingQuiz=false;
 
 function shuffle(items) {
  for(let i=items.length-1;i>0;i--) {
@@ -201,6 +201,7 @@ function start(list=null) {
  const count=list?pool.length:$("count").value==="all"?pool.length:Number($("count").value);
  quiz=pool.slice(0,Math.min(count,pool.length)).map(question=>({...question,options:buildOptions(question)}));
  answers=Array(quiz.length).fill(null);
+ checkedAnswers=Array(quiz.length).fill(false);
  index=0;
  $("setup").style.display="none";
  $("results").style.display="none";
@@ -221,6 +222,11 @@ function render() {
  $("questionText").textContent=question.q;
  $("questionMedia").innerHTML=question.image?`<img class="pattern-diagram" src="${escapeHtml(question.image)}" alt="Pattern diagram for visual identification question">`:"";
  $("options").innerHTML="";
+ $("answerFeedback").hidden=true;
+ $("answerFeedback").innerHTML="";
+ $("checkAnswer").disabled=answers[index]===null||checkedAnswers[index];
+ $("checkAnswer").textContent=checkedAnswers[index]?"Answer checked":"Check answer";
+ if(checkedAnswers[index])renderAnswerFeedback(question);
  if(question.type==="ordering") {
   renderOrderingOptions(question);
   $("prev").disabled=index===0;
@@ -231,9 +237,13 @@ function render() {
  }
  question.options.forEach((option,i)=>{
   const button=document.createElement("button");
-  button.className="option"+(answers[index]===option?" selected":"");
+  button.className="option"+(answers[index]===option?" selected":"")+
+   (checkedAnswers[index]&&option===question.a?" review-option-correct":"")+
+   (checkedAnswers[index]&&answers[index]===option&&!isCorrectAnswer(question,answers[index])?" review-option-incorrect":"");
+  button.disabled=checkedAnswers[index];
   button.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span>${escapeHtml(option)}`;
   button.onclick=()=>{
+   if(checkedAnswers[index])return;
    answers[index]=option;
    $("options").querySelectorAll(".option").forEach((answerButton,answerIndex)=>{
     answerButton.classList.toggle("selected",answerIndex===i);
@@ -257,13 +267,14 @@ function renderOrderingOptions(question,focusTarget=null) {
  list.className="ordering-options";
  list.setAttribute("aria-label","Rank from most senior to least senior");
  const order=Array.isArray(answers[index])?answers[index]:question.options;
+ const isChecked=checkedAnswers[index];
  order.forEach((name,position)=>{
   const item=document.createElement("li");
   item.className="ordering-option";
   item.dataset.index=String(position);
   const grip=document.createElement("span");
   grip.className="ordering-grip";
-  grip.draggable=true;
+  grip.draggable=!isChecked;
   grip.setAttribute("aria-hidden","true");
   grip.textContent="⠿";
   const number=document.createElement("span");
@@ -283,7 +294,7 @@ function renderOrderingOptions(question,focusTarget=null) {
    button.className="secondary ordering-move";
    button.textContent=direction==="up"?"↑":"↓";
    button.setAttribute("aria-label",`${text}: ${name}`);
-   button.disabled=disabled;
+   button.disabled=disabled||isChecked;
    button.dataset.focusTarget=`${direction}-${position}`;
    button.addEventListener("click",()=>{
     const updated=[...order];
@@ -300,6 +311,10 @@ function renderOrderingOptions(question,focusTarget=null) {
   }
   item.append(grip,number,label,controls);
   item.addEventListener("dragstart",event=>{
+   if(isChecked) {
+    event.preventDefault();
+    return;
+   }
    event.dataTransfer.setData("text/plain",String(position));
    event.dataTransfer.effectAllowed="move";
    item.classList.add("is-dragging");
@@ -319,6 +334,7 @@ function renderOrderingOptions(question,focusTarget=null) {
   item.addEventListener("drop",event=>{
    event.preventDefault();
    item.classList.remove("drop-target");
+   if(isChecked)return;
    const from=Number(event.dataTransfer.getData("text/plain"));
    const to=Number(item.dataset.index);
    if(from===to||!Number.isInteger(from)||!Number.isInteger(to))return;
@@ -335,6 +351,29 @@ function renderOrderingOptions(question,focusTarget=null) {
  if(focusTarget)options.querySelector(`[data-focus-target="${focusTarget}"]`)?.focus();
 }
 
+function renderAnswerFeedback(question) {
+ const feedback=$("answerFeedback");
+ const correct=isCorrectAnswer(question,answers[index]);
+ feedback.className=`answer-feedback ${correct?"is-correct":"is-incorrect"}`;
+ feedback.hidden=false;
+ const correction=Array.isArray(question.a)
+  ?" The correct order is shown below."
+  :` The correct answer is ${escapeHtml(question.a)}.`;
+ feedback.innerHTML=`<p><strong>${correct?"Correct!":"Not quite."}</strong>${correct?"":correction}</p>`+
+  (Array.isArray(question.a)&&!correct?renderOrderedAnswer("Correct order",question.a):"")+
+  (question.why?`<p class="answer-feedback-why">${escapeHtml(question.why)}</p>`:"");
+}
+
+function checkCurrentAnswer() {
+ if(answers[index]===null||checkedAnswers[index])return;
+ checkedAnswers[index]=true;
+ $("checkAnswer").disabled=true;
+ $("checkAnswer").textContent="Answer checked";
+ renderAnswerFeedback(quiz[index]);
+ if(quiz[index].type==="ordering")renderOrderingOptions(quiz[index]);
+ else render();
+}
+
 function isCorrectAnswer(question,answer) {
  return answersEqual(question.a,answer);
 }
@@ -345,6 +384,7 @@ function updateAnsweredProgress() {
  $("bar").style.width=percent+"%";
  $("quizProgress").setAttribute("aria-valuenow",String(percent));
  $("answeredCount").textContent=`${answered} of ${quiz.length} answered · ${percent}% complete`;
+ $("checkAnswer").disabled=answers[index]===null||checkedAnswers[index];
 }
 
 function renderBreakdown() {
@@ -479,6 +519,7 @@ async function submitQuiz() {
 
 $("prev").onclick=()=>{index--;render()};
 $("next").onclick=()=>{index++;render()};
+$("checkAnswer").onclick=checkCurrentAnswer;
 $("submit").onclick=submitQuiz;
 $("showRank").onclick=()=>showResultView("rank");
 $("showTopic").onclick=()=>showResultView("topic");

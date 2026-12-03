@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiz · Taekwon-Do Theory</title>
-<link rel="stylesheet" href="styles.css?v=20261203m">
+<link rel="stylesheet" href="styles.css?v=20261203o">
 </head>
 <body>
 <header><div class="wrap">
@@ -106,7 +106,8 @@
 <div class="qtop"><span id="qcounter">Question 1</span><span id="qmeta"></span></div>
 <div class="progress" id="quizProgress" role="progressbar" aria-label="Quiz questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
 <div class="question" id="questionText"></div><div id="questionMedia"></div><div class="options" id="options"></div>
-<div class="actions"><button class="secondary" id="prev">Previous</button><button id="next">Next question</button><button id="submit" style="display:none">Submit quiz</button></div>
+<div id="answerFeedback" class="answer-feedback" role="status" aria-live="polite" hidden></div>
+<div class="actions"><button class="secondary" id="prev">Previous</button><button class="secondary" id="checkAnswer" disabled>Check answer</button><button id="next">Next question</button><button id="submit" style="display:none">Submit quiz</button></div>
 <p class="muted" id="answeredCount" aria-live="polite"></p>
 </section>
 <section class="card" id="results">
@@ -140,6 +141,6 @@
 <script src="shared.js?v=20261203"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js?v=20261110"></script>
-<script src="quiz.js?v=20261203f"></script>
+<script src="quiz.js?v=20261203g"></script>
 </body>
 </html>
