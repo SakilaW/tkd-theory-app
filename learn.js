@@ -10,6 +10,33 @@ const PATTERN_LEARN_DETAILS=[
  {pattern:"Choong-Moo",returnFoot:"Left",meaning:"Chong-Moo was the name given to the great Admiral Yi Soon-Sin of the Lee Dynasty. He was reputed to have invented the first armoured battleship (Kobukson) in 1592, which is said to be the precursor of the present day submarine. The reason why this pattern ends with a left hand attack is to symbolise his regrettable death, having no chance to show his unrestrained potentiality checked by the forced reservation of his loyalty to the king."}
 ];
 
+const ITKD_HISTORY_TIMELINE=[
+ {date:"1969",dateTime:"1969",title:"Taekwon-Do groups form in New Zealand",description:"The first groups of Taekwon-Do exponents get together in Palmerston North and Auckland."},
+ {date:"August 1970",dateTime:"1970-08",title:"Palmerston North club opens to the public",description:"Norman Ng opens the club, helping establish Taekwon-Do in the city."},
+ {date:"26 May 1976",dateTime:"1976-05-26",title:"General Choi visits New Zealand",description:"The founder of Taekwon-Do makes a visit to New Zealand."},
+ {date:"January 1978",dateTime:"1978-01",title:"First South Pacific Championships",description:"The inaugural championships are held in Wellington, with teams from New Zealand, Australia and Fiji."},
+ {date:"28 March 1981",dateTime:"1981-03-28",title:"ITFNZ is formed",description:"Members meet at Burma Lodge in Wellington and form the International Taekwon-Do Foundation (NZ)."},
+ {date:"10 October 1981",dateTime:"1981-10-10",title:"First official ITFNZ National Tournament",description:"Palmerston North hosts the first official national tournament."},
+ {date:"1986",dateTime:"1986",title:"Theory testing joins the syllabus",description:"Ideas from Camp Taekwon-Do in Colorado, including theory testing, are introduced."},
+ {date:"1989",dateTime:"1989",title:"ITFNZ becomes independent",description:"ITFNZ becomes independent of Young Ku Yun, marking a major organisational turning point."},
+ {date:"1994",dateTime:"1994",title:"First New Zealand medal at an ITF World Championships",description:"Mark Rounthwaite wins bronze in patterns."},
+ {date:"February 2001",dateTime:"2001-02",title:"New Zealand Taekwon-Do Academy merges with ITFNZ",description:"The Academy, headed by Harry Hemana, merges with ITFNZ."},
+ {date:"March 2002",dateTime:"2002-03",title:"Mark Trotter is Grand Champion at the first Oceania Championships",description:"The inaugural championships are held in Canberra, Australia."},
+ {date:"15 June 2002",dateTime:"2002-06-15",title:"General Choi passes away",description:"The founder of Taekwon-Do dies."},
+ {date:"2003",dateTime:"2003",title:"ITFNZ gains government recognition",description:"With help from SPARC, ITFNZ obtains government recognition."},
+ {date:"2003",dateTime:"2003",title:"Gray Patterson wins Male Grand Champion",description:"He wins the title at the Senior World Championships in Poland."},
+ {date:"2004",dateTime:"2004",title:"ITFNZ’s first Masters",description:"Evan Davidson and Paul McPhail are promoted to Master at the International Instructors’ Course."},
+ {date:"1 June 2007",dateTime:"2007-06-01",title:"New Zealand wins the bid to host the 2011 World Championships",description:"ITF delegates accept New Zealand’s hosting bid at the Congress in Quebec."},
+ {date:"March 2008",dateTime:"2008-03",title:"A new national governance structure",description:"ITFNZ replaces its Executive with a Council, Board of Directors and CEO structure."},
+ {date:"August 2009",dateTime:"2009-08",title:"A record grading and a world-class result",description:"The August grading reaches 1,008 members, and New Zealand places second at the ITF World Championships."},
+ {date:"2011",dateTime:"2011",title:"New Zealand becomes Best Overall Country",description:"At the ITF World Championships in Wellington, New Zealand wins 20 gold, 12 silver and 10 bronze medals."},
+ {date:"2015",dateTime:"2015",title:"Best Overall Country for a second time",description:"New Zealand wins the title at the ITF World Championships."},
+ {date:"2017",dateTime:"2017",title:"ITKD receives the Outstanding Country award",description:"The award is presented at the ITF Congress and accepted by Master Evan Davidson."},
+ {date:"May 2018",dateTime:"2018-05",title:"Gray Patterson becomes ITKD President",description:"Master Gray Patterson takes over from Master Evan Davidson."},
+ {date:"March 2020",dateTime:"2020-03",title:"New Zealand’s first female Master",description:"Christine Young-Jasberg becomes the first New Zealand female Master."},
+ {date:"2021",dateTime:"2021",title:"A new CEO and ITKD’s first Grand Masters",description:"Alex Hayton becomes CEO in January. Evan Davidson and Paul McPhail are promoted to Grand Master later in the year."}
+];
+
 const BELT_RANK_MARKS={
  "White belt":"white",
  "Yellow stripe":"yellow-stripe",
@@ -63,6 +90,18 @@ function renderPatterns() {
  document.getElementById("patternList").innerHTML=patterns;
 }
 
+function renderHistoryTimeline() {
+ document.getElementById("historyTimeline").innerHTML=ITKD_HISTORY_TIMELINE.map(event=>`
+  <li class="history-timeline-event">
+   <time class="history-timeline-date" datetime="${escapeHtml(event.dateTime)}">${escapeHtml(event.date)}</time>
+   <div class="history-timeline-content">
+    <h3>${escapeHtml(event.title)}</h3>
+    <p>${escapeHtml(event.description)}</p>
+   </div>
+  </li>
+ `).join("");
+}
+
 function renderBeltMeanings() {
  const meanings=all.filter(question=>question.cat==="Belt colours");
  document.getElementById("beltMeaningList").innerHTML=meanings.map(question=>`
@@ -91,6 +130,7 @@ function renderGlobalPersonnel() {
  }).join("");
 }
 
+renderHistoryTimeline();
 renderPatterns();
 renderBeltMeanings();
 renderGlobalPersonnel();
