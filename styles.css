@@ -571,3 +571,15 @@ body.quiz-active #answeredCount{color:#62738a}
 .course-global .course-art:before{background:linear-gradient(135deg,#3b1b2633,transparent 62%),radial-gradient(ellipse at 50% 100%,#ffe4e622,transparent 58%)}
 .course-global .course-art-title{background:linear-gradient(100deg,#fff 8%,#ffd8dd 52%,#ffe2cc 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .course-art img,.art-caption,.art-number{display:none}
+.history-timeline{--history-rail-x:78px;position:relative;display:grid;gap:0;margin:20px 0 0;padding:0;list-style:none}
+.history-timeline:before{position:absolute;top:13px;bottom:13px;left:var(--history-rail-x);width:3px;transform:translateX(-50%);border-radius:99px;background:linear-gradient(#5684bd,#14766f 45%,#a7c7a2);content:""}
+.history-timeline-event{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:28px;padding:0 0 18px}
+.history-timeline-event:last-child{padding-bottom:0}
+.history-timeline-event:before{position:absolute;top:7px;left:var(--history-rail-x);box-sizing:border-box;width:14px;height:14px;transform:translateX(-50%);border:3px solid var(--card);border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #b8d5c7;content:""}
+.history-timeline-date{display:inline-block;max-width:100%;color:#35628f;font-size:.88rem;font-weight:800;line-height:1.3;letter-spacing:.01em;text-align:left;overflow-wrap:anywhere}
+.history-timeline-content{padding:13px 15px;border:1px solid #e2e9ef;border-left:3px solid #5684bd;border-radius:12px;background:linear-gradient(115deg,#f3f8fc 0%,#fff 75%);box-shadow:0 3px 12px #21352d08;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.history-timeline-content h3{margin:0;color:var(--ink);font-size:1rem;line-height:1.35}
+.history-timeline-content p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+@media(hover:hover){.history-timeline-content:hover{transform:translateY(-2px);border-color:#c7d9e8;box-shadow:0 8px 20px #21352d12}}
+@media(max-width:480px){.history-timeline{--history-rail-x:8px}.history-timeline-event{grid-template-columns:minmax(0,1fr);gap:0;padding-left:30px}.history-timeline-date{justify-self:start;margin-bottom:7px;font-size:.82rem;overflow-wrap:normal}.history-timeline-content{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.history-timeline-content{transition:none}}
